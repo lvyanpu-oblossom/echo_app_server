@@ -1,0 +1,169 @@
+// 邀请系统相关接口定义
+
+// 邀请申请
+type InviteApplicationReq {
+    Email   string `json:"email"`            // 邮箱地址，必填
+    Purpose string `json:"purpose,optional"` // 申请目的，可选
+    Type string `json:"type,default=video_call_duration"`
+}
+
+type InviteApplicationResp {
+}
+
+// 使用邀请码
+type UseInviteCodeReq {
+    InviteCode string `json:"invite_code"` // 邀请码，必填
+}
+
+type RewardInfo {
+    Type        string `json:"type"`        // 奖励类型
+    Value       int    `json:"value"`       // 奖励数值
+    Description string `json:"description"` // 奖励描述
+}
+
+type UseInviteCodeResp {
+    Reward RewardInfo `json:"reward"`
+}
+
+// 我的申请记录
+type MyApplicationInfo {
+    Id          int64  `json:"id"`
+    Email       string `json:"email"`
+    Purpose     string `json:"purpose"`
+    Status      string `json:"status"`      // pending/approved/declined
+    CreateTime  string `json:"create_time"` // 创建时间
+    ApproveTime string `json:"approve_time,optional"` // 审批时间
+}
+
+type GetMyApplicationsResp {
+    Invites []MyApplicationInfo `json:"invites"`
+}
+
+// 用户资产
+type UserAsset {
+    AssetType       string `json:"asset_type"`       // 资产类型
+    TotalAmount     int    `json:"total_amount"`     // 总资产数量
+    UsedAmount      int    `json:"used_amount"`      // 已使用数量
+    AvailableAmount int    `json:"available_amount"` // 可用数量
+}
+
+type GetUserAssetsResp {
+    Assets []UserAsset `json:"assets"`
+}
+
+// 消费资产
+type ConsumeUserAssetsReq {
+    AssetType     string                 `json:"asset_type"`     // 资产类型
+    ConsumeAmount int                    `json:"consume_amount"` // 消费数量
+    Detail        map[string]interface{} `json:"detail"`         // 详细信息
+}
+
+type ConsumeUserAssetsResp {
+    Success         bool `json:"success"`           // 消费是否成功
+    RemainingAmount int  `json:"remaining_amount"`  // 剩余数量
+}
+
+// 管理端 - 申请列表
+type GetApplicationsReq {
+    Status    string `form:"status,optional"`     // all/pending/approved/declined
+    Page      int    `form:"page,optional"`       // 页码，默认1
+    PageSize  int    `form:"page_size,optional"`  // 每页数量，默认20
+    Email     string `form:"email,optional"`      // 按邮箱筛选
+    StartTime int64  `form:"start_time,optional"` // 开始时间
+    EndTime   int64  `form:"end_time,optional"`   // 结束时间
+}
+
+type ApplicationInfo {
+    Id          int64  `json:"id"`
+    UserId      string `json:"user_id"`
+    Email       string `json:"email"`
+    Purpose     string `json:"purpose"`
+    Status      string `json:"status"`
+    CreateTime  string `json:"create_time"`
+    ApproveTime string `json:"approve_time,optional"`
+    Used        bool   `json:"used"`
+    UsedTime    string `json:"used_time,optional"`
+    UsedBy      string `json:"used_by,optional"`
+}
+
+type GetApplicationsResp {
+    List  []ApplicationInfo `json:"list"`
+    Total int              `json:"total"`
+}
+
+// 管理端 - 批准申请
+type ApproveApplicationsReq {
+    Ids []int64 `json:"ids"` // 申请ID列表
+}
+
+type ApproveApplicationsResp {
+}
+
+// 管理端 - 拒绝申请
+type DeclineApplicationsReq {
+    Ids    []int64 `json:"ids"`              // 申请ID列表
+    Reason string  `json:"reason,optional"`  // 拒绝原因
+}
+
+type DeclineApplicationsResp {
+}
+
+// 新人奖励
+type NewUserRewardReq {
+    UserId string `json:"user_id"` // 用户ID
+}
+
+type NewUserRewardResp {
+    Success bool         `json:"success"` // 是否成功
+}
+
+// 客户端接口
+@server (
+    prefix: /api
+    group:  invite
+    middleware: AuthMiddleware
+)
+service echoappservice {
+    @handler InviteApplication
+    post /invite/apply (InviteApplicationReq) returns (InviteApplicationResp)
+    
+    @handler UseInviteCode
+    post /invite/use (UseInviteCodeReq) returns (UseInviteCodeResp)
+    
+    @handler GetMyApplications
+    get /invite () returns (GetMyApplicationsResp)
+}
+
+// 用户资产接口
+@server (
+    prefix: /api/user
+    group:  user
+    middleware: AuthMiddleware
+)
+service echoappservice {
+    @handler GetUserAssets
+    get /assets () returns (GetUserAssetsResp)
+
+    //@handler ConsumeUserAssets
+    //post /assets/consume (ConsumeUserAssetsReq) returns (ConsumeUserAssetsResp)
+}
+
+// 管理端接口
+@server (
+    prefix: /api/manage
+    group:  manage_invite
+    middleware: ManageMiddleware
+)
+service echoappservice {
+    @handler GetApplications
+    get /invite/applies (GetApplicationsReq) returns (GetApplicationsResp)
+    
+    @handler ApproveApplications
+    post /invite/approve (ApproveApplicationsReq) returns (ApproveApplicationsResp)
+    
+    @handler DeclineApplications
+    post /invite/decline (DeclineApplicationsReq) returns (DeclineApplicationsResp)
+
+    @handler NewUserReward
+    post /invite/new_user_reward (NewUserRewardReq) returns (NewUserRewardResp)
+}

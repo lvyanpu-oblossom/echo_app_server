@@ -1,0 +1,282 @@
+// 聊天和会话相关接口定义
+// 作品基础信息
+// type WorkBasicInfoConversation {
+// 	Id         int64  `json:"id"`
+// 	Name       string `json:"name"`
+// 	Avatar     string `json:"avatar"`
+// 	Background string `json:"background"`
+// }
+
+// 会话信息
+type ConversationInfo {
+	Id          int64         `json:"id"`
+	Type        string           `json:"type"`
+	PersonaId int64 `json:"persona_id,optional"`
+	Work        WorkBasicInfo `json:"work"`
+	LastMessage MessageInfo   `json:"last_message"`
+	UpdatedAt int64 `json:"updated_at"`
+	Unread		int 		  `json:"unread"`
+}
+
+// 查询会话列表请求
+type GetConversationsReq {
+	Count int    `form:"count,optional,default=20"`
+	From  string `form:"from,optional"`
+}
+
+// 查询会话列表响应
+type GetConversationsResp {
+	Conversations []ConversationInfo `json:"conversations"`
+	Next          *string            `json:"next,omitempty"`
+	TotalUnread   int 			     `json:"total_unread"`
+}
+
+// 用户消息信息
+type UserMessage {	
+	Id        int64  `json:"id"`
+	Content   string `json:"content"`
+	CreatedAt int64  `json:"created_at"`
+}
+
+// 发送消息请求
+type SendMessageReq {
+	Role string `json:"role,optional,default=user"`
+	Contents []string `json:"contents,optional"`
+	Stream   bool     `json:"stream,optional,default=false"`
+	Type string `json:"type,optional,default=text"` // "text"|"call"|"system", 可选，默认为"text"
+	Extra map[string]interface{} `json:"extra,optional"` // 可选，额外信息	
+	PersonaId int64 `json:"persona_id,optional"`
+}
+
+// 发送消息响应
+type SendMessageResp {
+	// UserMessages     []UserMessage    `json:"user_messages"`
+	AssistantMessage MessageInfo `json:"assistant_message"`
+	MoreMessages     []MessageInfo    `json:"more_messages"`
+	Conversation     ConversationInfo `json:"conversation"`
+}
+
+// 消息信息
+type MessageInfo {
+	Id        int64  `json:"id"`
+	Role      string `json:"role"` // "user" | "assistant"
+	Content   string `json:"content"`
+	CreatedAt int64  `json:"created_at"`
+	Type string `json:"type,optional,default=text"` // "text"|"call"|"system", 可选，默认为"text"
+	Extra map[string]interface{} `json:"extra,optional"` // 可选，额外信息	 
+	Like int `json:"like"`
+}
+
+// 查询历史消息请求 
+type GetMessagesReq {
+	Count int    `form:"count,optional,default=20"`
+	From  string `form:"from,optional"`
+	PersonaId string `from:"persona_id,optional"`
+}
+
+type ConversationPersona {
+    Id        int64  `json:"id"`         // ID
+    Name      string `json:"name"`       // 名称
+    Desc      string `json:"desc"`       // 介绍
+    Img       string `json:"img"`        // 图片
+    Sex       string `json:"sex"`        // 男 male 女 female 其他 other
+	// Answers []string `json:"answers"`
+    // IsCurrent bool   `json:"is_current"` // 是否当前使用
+	Extra map[string]interface{} `json:"extra,optional"` // 可选，额外信息
+    CreatedAt int64  `json:"created_at"`
+    UpdatedAt int64  `json:"updated_at"`
+}
+
+type WorkBasicInfoDetail {
+	Id          int64                  `json:"id"`
+	Name        string                 `json:"name"`
+	Avatar      string                 `json:"avatar"`
+	Additional  map[string]interface{} `json:"additional"`
+	Favorites   int64                  `json:"favorites"`
+	Visitors    int64                  `json:"visitors"`
+	CreatedAt   int64                  `json:"created_at"`
+	UpdatedAt   int64                  `json:"updated_at"`
+	Description string                 `json:"description"`
+	Type        string                 `json:"type"`
+	Status      int                    `json:"status"` // 作品状态
+	Detail      map[string]interface{}             `json:"detail,omitempty"` // 作品详情
+}
+
+type MessagePersona {
+    Id        int64  `json:"id"`         // ID
+    Name      string `json:"name"`       // 名称
+    Desc      string `json:"desc"`       // 介绍
+    Img       string `json:"img"`        // 图片
+    Sex       string `json:"sex"`        // 男 male 女 female 其他 other
+	Answers []string `json:"answers"`
+    CreatedAt int64  `json:"created_at"`
+    UpdatedAt int64  `json:"updated_at"`
+}
+
+// 查询历史消息响应
+type GetMessagesResp {
+	Messages []MessageInfo `json:"messages"`
+	Next     *string       `json:"next,omitempty"`
+	Unread int64 `json:"unread"` // 返回当前聊天的未读消息数
+	Persona *ConversationPersona `json:"persona"`
+	LastPersona *ConversationPersona `json:"last_persona"` // 会话关联的上一个角色
+	Work WorkBasicInfoDetail `json:"work,omitempty"` // 会话关联的作品列表
+	BuiltinPersonas *[]ConversationPersona `json:"builtin_personas"` // 会话关联的内建角色列表
+	ReputationLevel int `json:"reputation_level"` // 会话关联的用户好感度等级
+	ReputationValue int `json:"reputation_value"` // 会话关联的用户好感度等级值
+	AllBondRelations []string `json:"all_bond_relations"`
+	CurrentBondRelation string `json:"current_bond_relation"` // 当前会话关联的关系
+	Rounds int `json:"rounds"` // 聊天总轮次，包括删除掉的消息，只统计assistant的数量，只需from为空从头开始查时返回
+	GreetingContent string `json:"greeting_content,omitempty"` // 通用开场白
+    GreetingAudios []string `json:"greeting_audios,omitempty"` // 通用开场白每段正文的音频url列表
+    GreetingReplies []string `json:"greeting_replies,omitempty"` // 通用开场白每段正文的回复列表
+}
+
+// 点赞消息请求
+type LikeMessageReq {
+	LikeStatus int                    `json:"like_status"` // 0: 无; 1: 点赞; -1: 点踩
+	Comments   map[string]interface{} `json:"comments"` // 评论信息
+}
+
+// 点赞消息响应
+type LikeMessageResp {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
+}
+
+type DeleteConversationReq {
+	ConversationID string `path:"conversation_id"`
+}
+
+// 删除会话响应
+type DeleteConversationResp {
+}
+
+// 追问请求
+type FollowupReq {
+}
+
+// 追问响应
+type FollowupResp {
+	AssistantMessage MessageInfo `json:"assistant_message"`
+	Conversation     ConversationInfo `json:"conversation"`
+    TotalUnread      int  `json:"total_unread"` // 未读消息总数
+}
+
+// 清除未读消息请求
+type MarkAsReadReq {
+	WorkId    string `path:"work_id"`
+	PersonaId int64 `json:"persona_id,optional"`
+}
+
+// 清除未读消息响应
+type MarkAsReadResp {
+	TotalUnread int `json:"total_unread"` // 返回剩余的未读消息总数
+}
+
+// 接受事件请求
+type AcceptEventReq {
+	MessageId string `path:"id"`
+}
+
+// 接受事件响应
+type AcceptEventResp {
+	AssistantMessage MessageInfo `json:"assistant_message"`
+	Conversation     ConversationInfo `json:"conversation"`
+}
+
+// 拒绝事件请求
+type DeclineEventReq {
+	MessageId string `path:"id"`
+}
+
+// 拒绝事件响应
+type DeclineEventResp {
+}
+
+// 系统消息回调接口
+type ProcessSystemMessageCallbackMoment {
+	Dialogue string `json:"dialogue"` 
+	Thought  string `json:"thought"` 
+}
+
+
+// 系统消息回调接口
+type ProcessSystemMessageCallbackExtra {
+	Code int `json:"code,optional"` 
+	Msg  string `json:"msg,optional"` 
+	Title string `json:"title,optional"` 
+	Time  string `json:"time,optional"` 
+	Location  string `json:"location,optional"` 
+	NoteContent  string `json:"note_content,optional"` 
+	Moment  []ProcessSystemMessageCallbackMoment `json:"moment,optional"`  
+}
+
+// 系统消息回调接口
+type ProcessSystemMessageCallbackReq {
+    Id   int64 `path:"id,optional"` // URL地址栏中的id参数
+    Extra ProcessSystemMessageCallbackExtra `json:"extra,optional"` // 请求体中的Extra对象
+}
+
+// 系统消息回调接口
+type ProcessSystemMessageCallbackResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+
+
+
+
+
+
+
+@server (
+	prefix:     /api
+	group:      conversations
+	middleware: AuthMiddleware
+)
+service echoappservice {
+	@handler GetConversations
+	get /conversations (GetConversationsReq) returns (GetConversationsResp)
+
+	@handler SendMessage
+	post /conversations/works/:work_id (SendMessageReq) returns (SendMessageResp)
+
+	@handler GetMessages
+	get /conversations/works/:work_id (GetMessagesReq) returns (GetMessagesResp)
+
+	@handler LikeMessage
+	post /conversations/works/messages/:id/like (LikeMessageReq) returns (LikeMessageResp)
+	
+	@handler DeleteConversation
+	delete /conversations/:conversation_id (DeleteConversationReq) returns (DeleteConversationResp)
+	
+	@handler Followup
+	post /conversations/followup (FollowupReq) returns (FollowupResp)
+	
+	@handler MarkAsRead
+	patch /conversations/works/:work_id/read (MarkAsReadReq) returns (MarkAsReadResp)
+	
+	@handler AcceptEvent
+	post /conversations/works/messages/:id/accept (AcceptEventReq) returns (AcceptEventResp)
+	
+	@handler DeclineEvent
+	patch /conversations/works/messages/:id/decline (DeclineEventReq) returns (DeclineEventResp)
+
+ 
+}
+
+
+@server (
+	prefix:     /api
+	group:      conversations
+)
+
+service echoappservice {
+ 
+	// 系统消息回调接口
+	@handler ProcessSystemMessageCallback
+	post /conversations/message/callback/:id (ProcessSystemMessageCallbackReq) returns (ProcessSystemMessageCallbackResp)
+
+}

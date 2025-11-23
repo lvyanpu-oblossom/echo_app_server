@@ -1,0 +1,320 @@
+2025/08/24 10:50:12 === 邀请系统API测试开始 - 2025-08-24 10:50:12 ===
+2025/08/24 10:50:12 
+=== 申请邀请码-正常情况 ===
+2025/08/24 10:50:12 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjY3NzgxMDIsImlhdCI6MTczNTI0MjEwMiwidXNlcklkIjoidGVzdF91c2VyXzEifQ.m_example_test_token" -H "Content-Type: application/json" --data '{"email":"287603490@qq.com","purpose":"想要体验AI功能"}'
+2025/08/24 10:50:12 状态码: 401
+2025/08/24 10:50:12 响应体: Invalid token: token signature is invalid: signature is invalid
+2025/08/24 10:50:12 === 申请邀请码-正常情况 结束 ===
+2025/08/24 10:50:12 
+=== 申请邀请码-无效邮箱 ===
+2025/08/24 10:50:12 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjY3NzgxMDIsImlhdCI6MTczNTI0MjEwMiwidXNlcklkIjoidGVzdF91c2VyXzEifQ.m_example_test_token" -H "Content-Type: application/json" --data '{"email":"invalid-email","purpose":"测试无效邮箱"}'
+2025/08/24 10:50:12 状态码: 401
+2025/08/24 10:50:12 响应体: Invalid token: token signature is invalid: signature is invalid
+2025/08/24 10:50:12 === 申请邀请码-无效邮箱 结束 ===
+2025/08/24 10:51:45 === 邀请系统API测试开始 - 2025-08-24 10:51:45 ===
+2025/08/24 10:51:45 
+=== 申请邀请码-正常情况 ===
+2025/08/24 10:51:45 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"email":"287603490@qq.com","purpose":"想要体验AI功能"}'
+2025/08/24 10:51:45 状态码: 200
+2025/08/24 10:51:45 响应体: {
+  "data": {}
+}
+2025/08/24 10:51:45 === 申请邀请码-正常情况 结束 ===
+2025/08/24 10:51:45 
+=== 申请邀请码-无效邮箱 ===
+2025/08/24 10:51:45 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"email":"invalid-email","purpose":"测试无效邮箱"}'
+2025/08/24 10:51:45 状态码: 500
+2025/08/24 10:51:45 响应体: {
+  "msg": "invalid email format",
+  "type": "internal_error"
+}
+2025/08/24 10:51:45 === 申请邀请码-无效邮箱 结束 ===
+2025/08/24 10:52:04 === 邀请系统API测试开始 - 2025-08-24 10:52:04 ===
+2025/08/24 10:52:04 
+=== 获取我的申请记录 ===
+2025/08/24 10:52:04 CURL命令: curl -X GET "http://localhost:8888/api/invite" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo"
+2025/08/24 10:52:04 状态码: 200
+2025/08/24 10:52:04 响应体: {
+  "data": {
+    "invites": [
+      {
+        "approve_time": "",
+        "create_time": "2025-08-24 10:51:45",
+        "email": "287603490@qq.com",
+        "id": 1,
+        "purpose": "想要体验AI功能",
+        "status": "pending"
+      }
+    ]
+  }
+}
+2025/08/24 10:52:04 === 获取我的申请记录 结束 ===
+2025/08/24 10:52:54 === 邀请系统API测试开始 - 2025-08-24 10:52:54 ===
+2025/08/24 10:52:54 
+=== 获取我的申请记录 ===
+2025/08/24 10:52:54 CURL命令: curl -X GET "http://localhost:8888/api/invite" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo"
+2025/08/24 10:52:54 状态码: 200
+2025/08/24 10:52:54 响应体: {
+  "data": {
+    "invites": [
+      {
+        "approve_time": "",
+        "create_time": "2025-08-24 10:51:45",
+        "email": "287603490@qq.com",
+        "id": 1,
+        "purpose": "想要体验AI功能",
+        "status": "pending"
+      }
+    ]
+  }
+}
+2025/08/24 10:52:54 === 获取我的申请记录 结束 === 
+2025/08/24 10:54:26 === 邀请系统API测试开始 - 2025-08-24 10:54:26 ===
+2025/08/24 10:54:26 
+=== 批准申请-正常情况 ===
+2025/08/24 10:54:26 CURL命令: curl -X POST "http://localhost:8888/api/manage/invite/approve" -H "Content-Type: application/json" -H "Authorization: 4eac2d2a4a2b9e878b05e3e18600b3e4" --data '{"ids":[1,2,3]}'
+2025/08/24 10:54:27 状态码: 200
+2025/08/24 10:54:27 响应体: {
+  "data": {}
+}
+2025/08/24 10:54:27 === 批准申请-正常情况 结束 ===
+2025/08/24 22:49:23 === 邀请系统API测试开始 - 2025-08-24 22:49:23 ===
+2025/08/24 22:49:23 
+=== 批准申请-正常情况 ===
+2025/08/24 22:49:23 CURL命令: curl -X POST "http://localhost:8888/api/manage/invite/approve" -H "Authorization: 4eac2d2a4a2b9e878b05e3e18600b3e4" -H "Content-Type: application/json" --data '{"ids":[1,2,3]}'
+2025/08/24 22:50:23 状态码: -1
+2025/08/24 22:50:23 响应体: 
+2025/08/24 22:50:23 === 批准申请-正常情况 结束 ===
+2025/08/24 22:53:30 === 邀请系统API测试开始 - 2025-08-24 22:53:30 ===
+2025/08/24 22:53:30 
+=== 批准申请-正常情况 ===
+2025/08/24 22:53:30 CURL命令: curl -X POST "http://localhost:8888/api/manage/invite/approve" -H "Authorization: 4eac2d2a4a2b9e878b05e3e18600b3e4" -H "Content-Type: application/json" --data '{"ids":[1,2,3]}'
+2025/08/24 22:53:43 状态码: 200
+2025/08/24 22:53:43 响应体: {
+  "data": {}
+}
+2025/08/24 22:53:43 === 批准申请-正常情况 结束 ===
+2025/08/24 23:17:22 === 邀请系统API测试开始 - 2025-08-24 23:17:22 ===
+2025/08/24 23:17:22 
+=== 申请邀请码-正常情况 ===
+2025/08/24 23:17:22 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" --data '{"email":"287603490@qq.com","purpose":"想要体验AI功能"}'
+2025/08/24 23:17:22 状态码: 500
+2025/08/24 23:17:22 响应体: {
+  "msg": "email already has pending application",
+  "type": "internal_error"
+}
+2025/08/24 23:17:22 === 申请邀请码-正常情况 结束 ===
+2025/08/24 23:17:22 
+=== 申请邀请码-无效邮箱 ===
+2025/08/24 23:17:22 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" --data '{"email":"invalid-email","purpose":"测试无效邮箱"}'
+2025/08/24 23:17:22 状态码: 500
+2025/08/24 23:17:22 响应体: {
+  "msg": "invalid email format",
+  "type": "internal_error"
+}
+2025/08/24 23:17:22 === 申请邀请码-无效邮箱 结束 ===
+2025/08/24 23:18:23 === 邀请系统API测试开始 - 2025-08-24 23:18:23 ===
+2025/08/24 23:18:23 
+=== 申请邀请码-正常情况 ===
+2025/08/24 23:18:23 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"email":"287603490@qq.com","purpose":"想要体验AI功能"}'
+2025/08/24 23:18:55 状态码: -1
+2025/08/24 23:18:55 响应体: 
+2025/08/24 23:18:55 === 申请邀请码-正常情况 结束 ===
+2025/08/24 23:18:55 
+=== 申请邀请码-无效邮箱 ===
+2025/08/24 23:18:55 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"email":"invalid-email","purpose":"测试无效邮箱"}'
+2025/08/24 23:18:55 状态码: -1
+2025/08/24 23:18:55 响应体: 
+2025/08/24 23:18:55 === 申请邀请码-无效邮箱 结束 ===
+2025/08/24 23:19:52 === 邀请系统API测试开始 - 2025-08-24 23:19:52 ===
+2025/08/24 23:19:52 
+=== 申请邀请码-正常情况 ===
+2025/08/24 23:19:52 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"email":"287603490@qq.com","purpose":"想要体验AI功能"}'
+2025/08/24 23:19:57 状态码: 400
+2025/08/24 23:19:57 响应体: {
+  "type": "email already has pending application"
+}
+2025/08/24 23:19:57 === 申请邀请码-正常情况 结束 ===
+2025/08/24 23:19:57 
+=== 申请邀请码-无效邮箱 ===
+2025/08/24 23:19:57 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"email":"invalid-email","purpose":"测试无效邮箱"}'
+2025/08/24 23:19:58 状态码: 500
+2025/08/24 23:19:58 响应体: {
+  "msg": "invalid email format",
+  "type": "internal_error"
+}
+2025/08/24 23:19:58 === 申请邀请码-无效邮箱 结束 ===
+2025/08/24 23:20:21 === 邀请系统API测试开始 - 2025-08-24 23:20:21 ===
+2025/08/24 23:20:21 
+=== 申请邀请码-正常情况 ===
+2025/08/24 23:20:21 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"email":"287603490@qq.com","purpose":"想要体验AI功能"}'
+2025/08/24 23:20:26 状态码: 200
+2025/08/24 23:20:26 响应体: {
+  "data": {}
+}
+2025/08/24 23:20:26 === 申请邀请码-正常情况 结束 ===
+2025/08/24 23:20:26 
+=== 申请邀请码-无效邮箱 ===
+2025/08/24 23:20:26 CURL命令: curl -X POST "http://localhost:8888/api/invite/apply" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"email":"invalid-email","purpose":"测试无效邮箱"}'
+2025/08/24 23:20:27 状态码: 500
+2025/08/24 23:20:27 响应体: {
+  "msg": "invalid email format",
+  "type": "internal_error"
+}
+2025/08/24 23:20:27 === 申请邀请码-无效邮箱 结束 ===
+2025/08/24 23:20:51 === 邀请系统API测试开始 - 2025-08-24 23:20:51 ===
+2025/08/24 23:20:51 
+=== 批准申请-正常情况 ===
+2025/08/24 23:20:51 CURL命令: curl -X POST "http://localhost:8888/api/manage/invite/approve" -H "Authorization: 4eac2d2a4a2b9e878b05e3e18600b3e4" -H "Content-Type: application/json" --data '{"ids":[1,2,3]}'
+2025/08/24 23:20:55 状态码: 200
+2025/08/24 23:20:55 响应体: {
+  "data": {}
+}
+2025/08/24 23:20:55 === 批准申请-正常情况 结束 ===
+2025/08/24 23:21:44 === 邀请系统API测试开始 - 2025-08-24 23:21:44 ===
+2025/08/24 23:21:44 
+=== 使用邀请码-正常情况 ===
+2025/08/24 23:21:44 CURL命令: curl -X POST "http://localhost:8888/api/invite/use" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"invite_code":"2DsE3C"}'
+2025/08/24 23:24:59 === 邀请系统API测试开始 - 2025-08-24 23:24:59 ===
+2025/08/24 23:24:59 
+=== 使用邀请码-正常情况 ===
+2025/08/24 23:24:59 CURL命令: curl -X POST "http://localhost:8888/api/invite/use" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"invite_code":"2DsE3C"}'
+2025/09/01 22:27:46 === 邀请系统API测试开始 - 2025-09-01 22:27:46 ===
+2025/09/01 22:27:46 
+=== 获取用户资产 ===
+2025/09/01 22:27:46 CURL命令: curl -X GET "http://localhost:8888/api/assets" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo"
+2025/09/01 22:28:58 === 邀请系统API测试开始 - 2025-09-01 22:28:58 ===
+2025/09/01 22:28:58 
+=== 获取用户资产 ===
+2025/09/01 22:28:58 CURL命令: curl -X GET "http://localhost:8888/api/assets" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo"
+2025/09/01 22:28:58 状态码: 200
+2025/09/01 22:28:58 响应体: {
+  "data": {
+    "assets": [
+      {
+        "asset_type": "chat_seconds",
+        "available_amount": 600,
+        "total_amount": 600,
+        "used_amount": 0
+      }
+    ]
+  }
+}
+2025/09/01 22:28:58 === 获取用户资产 结束 ===
+2025/09/01 22:31:24 === 邀请系统API测试开始 - 2025-09-01 22:31:24 ===
+2025/09/01 22:31:24 
+=== 获取用户资产 ===
+2025/09/01 22:31:24 CURL命令: curl -X GET "http://localhost:8888/api/assets" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo"
+2025/09/01 22:31:34 === 邀请系统API测试开始 - 2025-09-01 22:31:34 ===
+2025/09/01 22:31:34 
+=== 获取用户资产 ===
+2025/09/01 22:31:34 CURL命令: curl -X GET "http://localhost:8888/api/user/assets" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo"
+2025/09/01 22:31:34 状态码: 200
+2025/09/01 22:31:34 响应体: {
+  "data": {
+    "assets": [
+      {
+        "asset_type": "chat_seconds",
+        "available_amount": 600,
+        "total_amount": 600,
+        "used_amount": 0
+      }
+    ]
+  }
+}
+2025/09/01 22:31:34 === 获取用户资产 结束 ===
+2025/09/01 22:31:45 === 邀请系统API测试开始 - 2025-09-01 22:31:45 ===
+2025/09/01 22:31:45 
+=== 获取用户资产 ===
+2025/09/01 22:31:45 CURL命令: curl -X GET "http://localhost:8888/api/user/assets" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo"
+2025/09/01 22:31:45 状态码: 200
+2025/09/01 22:31:45 响应体: {
+  "data": {
+    "assets": [
+      {
+        "asset_type": "chat_seconds",
+        "available_amount": 600,
+        "total_amount": 600,
+        "used_amount": 0
+      }
+    ]
+  }
+}
+2025/09/01 22:31:45 === 获取用户资产 结束 ===
+2025/09/01 22:32:35 === 邀请系统API测试开始 - 2025-09-01 22:32:35 ===
+2025/09/01 22:32:35 
+=== 获取用户资产 ===
+2025/09/01 22:32:35 CURL命令: curl -X GET "http://localhost:8888/api/user/assets" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ6aGl6aGkiLCJleHAiOjM1NTY0NzU5MDksImlhdCI6MTc1NjQ3NTkwOSwibmFtZSI6Iua1i-ivlSIsInN1YiI6IjE5NTI2MDk5NzEzMDA0NzA3ODQifQ.xn7b9eBsrYzu9mrD-wNz4bdj1onbKhwrBAgXJFe99As"
+2025/09/01 22:32:35 状态码: 200
+2025/09/01 22:32:35 响应体: {
+  "data": {
+    "assets": null
+  }
+}
+2025/09/01 22:32:35 === 获取用户资产 结束 ===
+2025/09/01 23:08:21 === 邀请系统API测试开始 - 2025-09-01 23:08:21 ===
+2025/09/01 23:08:21 
+=== 消费资产 ===
+2025/09/01 23:08:21 CURL命令: curl -X POST "http://localhost:8888/api/user/assets/consume" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"asset_type":"video_call_duration","consume_amount":10,"detail":{"test":"test"}}'
+2025/09/01 23:09:22 === 邀请系统API测试开始 - 2025-09-01 23:09:22 ===
+2025/09/01 23:09:22 
+=== 消费资产 ===
+2025/09/01 23:09:22 CURL命令: curl -X POST "http://localhost:8888/api/user/assets/consume" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" --data '{"asset_type":"video_call_duration","consume_amount":10,"detail":{"test":"test"}}'
+2025/09/01 23:10:15 === 邀请系统API测试开始 - 2025-09-01 23:10:15 ===
+2025/09/01 23:10:15 
+=== 消费资产 ===
+2025/09/01 23:10:15 CURL命令: curl -X POST "http://localhost:8888/api/user/assets/consume" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"asset_type":"video_call_duration","consume_amount":10,"detail":{"test":"test"}}'
+2025/09/01 23:11:23 === 邀请系统API测试开始 - 2025-09-01 23:11:23 ===
+2025/09/01 23:11:23 
+=== 消费资产 ===
+2025/09/01 23:11:23 CURL命令: curl -X POST "http://localhost:8888/api/user/assets/consume" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"asset_type":"video_call_duration","consume_amount":10,"detail":{"test":"test"}}'
+2025/09/01 23:11:31 状态码: 200
+2025/09/01 23:11:31 响应体: {
+  "data": {
+    "remaining_amount": 590,
+    "success": true
+  }
+}
+2025/09/01 23:11:31 === 消费资产 结束 ===
+2025/09/01 23:12:13 === 邀请系统API测试开始 - 2025-09-01 23:12:13 ===
+2025/09/01 23:12:13 
+=== 消费资产 ===
+2025/09/01 23:12:13 CURL命令: curl -X POST "http://localhost:8888/api/user/assets/consume" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"asset_type":"video_call_duration","consume_amount":10,"detail":{"test":"test"}}'
+2025/09/01 23:12:16 状态码: 200
+2025/09/01 23:12:16 响应体: {
+  "data": {
+    "remaining_amount": 580,
+    "success": true
+  }
+}
+2025/09/01 23:12:16 === 消费资产 结束 ===
+2025/09/02 07:10:15 === 邀请系统API测试开始 - 2025-09-02 07:10:15 ===
+2025/09/02 07:10:15 
+=== 消费资产 ===
+2025/09/02 07:10:15 CURL命令: curl -X POST "http://localhost:8888/api/user/assets/consume" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo" -H "Content-Type: application/json" --data '{"asset_type":"video_call_duration","consume_amount":10,"detail":{"test":"test"}}'
+2025/09/02 07:10:15 状态码: 200
+2025/09/02 07:10:15 响应体: {
+  "data": {
+    "remaining_amount": 570,
+    "success": true
+  }
+}
+2025/09/02 07:10:15 === 消费资产 结束 ===
+2025/09/02 07:10:19 === 邀请系统API测试开始 - 2025-09-02 07:10:19 ===
+2025/09/02 07:10:19 
+=== 获取用户资产 ===
+2025/09/02 07:10:19 CURL命令: curl -X GET "http://localhost:8888/api/user/assets" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHAiOiJ3cml0ZXIiLCJleHAiOjM1NTMyODA0MjYsImlhdCI6MTc1MzI4MDQyNiwibmFtZSI6IuS9nOWutl9BSGpKZXgiLCJzdWIiOiIxOTQ2MDQ2MTY5NDQ0NTE5OTM2In0.CczC1e6o1ZP2R0Pm5_P9FSRHhJ32lCjPdvgO0J003bo"
+2025/09/02 07:10:19 状态码: 200
+2025/09/02 07:10:19 响应体: {
+  "data": {
+    "assets": [
+      {
+        "asset_type": "video_call_duration",
+        "available_amount": 570,
+        "total_amount": 600,
+        "used_amount": 30
+      }
+    ]
+  }
+}
+2025/09/02 07:10:19 === 获取用户资产 结束 ===

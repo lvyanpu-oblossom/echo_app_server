@@ -1,0 +1,17 @@
+type HeartbeatReq {
+}
+
+type HeartbeatResp {
+	Status string `json:"status"`
+	Message string `json:"message"`
+	Timestamp int64 `json:"timestamp"`
+}
+
+@server (
+	prefix: /api
+	group:  health
+)
+service echoappservice {
+    @handler Heartbeat
+    get /heartbeat (HeartbeatReq) returns (HeartbeatResp)
+}

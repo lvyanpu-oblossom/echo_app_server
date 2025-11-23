@@ -1,0 +1,37 @@
+// 发现-活动相关接口定义
+
+type ChangeOrderActivityWorkReq {
+    WorkID string `path:"work_id"`
+    ActivityID string `path:"activity_id"`
+}
+
+@server (
+    prefix: /api
+    group:  manage_explore
+    middleware: ManageMiddleware
+)
+service echoappservice {
+    @handler CreateActivity
+    post /explore/activities (CreateActivityReq) returns (CreateActivityResp)
+    
+    @handler UpdateActivity
+    patch /explore/activities/:activity_id (UpdateActivityReq) returns ()
+    
+    @handler AddActivityWorks
+    post /explore/activities/:activity_id/works (AddActivityWorksReq) returns ()
+    
+    @handler RemoveActivityWorks
+    delete /explore/activities/:activity_id/works (RemoveActivityWorksReq) returns ()
+    
+    @handler TopActivityWork
+    post /explore/activities/:activity_id/top/:work_id (ChangeOrderActivityWorkReq) returns ()
+    
+    @handler BottomActivityWork
+    post /explore/activities/:activity_id/bottom/:work_id (ChangeOrderActivityWorkReq) returns ()
+    
+    @handler CreateBanner
+    post /explore/banners (CreateBannerReq) returns (CreateBannerResp)
+    
+    @handler UpdateBanner
+    patch /explore/banners/:id (UpdateBannerReq) returns ()
+} 

@@ -1,0 +1,102 @@
+// 小说相关接口定义
+
+// 生成大纲请求
+type GenerateOutlineReq {
+    Perspective string   `json:"perspective"` // 'first'/'third' 第一人称/第三人称
+    Tags        []string `json:"tags"`
+    CustomDemand      string   `json:"custom_demand"`
+    Stream bool `json:"stream"`
+}
+
+// 生成大纲响应
+type GenerateOutlineResp {
+    Outline     string `json:"outline"`
+    AiContentId int64  `json:"ai_content_id"`
+}
+
+// 生成章纲请求
+type GenerateChapterOutlineReq {
+    Outline string `json:"outline"`
+    Stream bool `json:"stream"`
+}
+
+// 生成章纲响应
+type GenerateChapterOutlineResp {
+    ChapterOutline string `json:"chapter_outline"`
+    AiContentId    int64  `json:"ai_content_id"`
+}
+
+// 生成小说请求
+type GenerateStoryReqInput {
+    WorkId int64 `json:"work_id"`
+}
+
+type GenerateStoryReq {
+    Input GenerateStoryReqInput `json:"input"`
+}
+
+// 生成小说响应
+type GenerateStoryResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+// AI内容点赞请求
+type LikeAiContentReq {
+    LikeStatus int `json:"like_status"` // 0: 无; 1: 点赞; -1: 点踩
+}
+
+// AI内容点赞响应
+type LikeAiContentResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+// 上报阅读进度请求
+type ReportReadingProgressReq {
+    Chapter int `json:"chapter"`
+    Offset  int `json:"offset"`
+}
+
+// 上报阅读进度响应
+type ReportReadingProgressResp {
+}
+
+// 查询故事中的角色
+type QueryCharacter {
+    Id int `json:"id"`
+    Name string `json:"name"`
+    Type string `json:"type"`
+    Avatar string `json:"avatar"`
+    Description string `json:"description"`
+    Additional map[string]interface{} `json:"additional"`
+}
+
+type QueryCharactersResp {
+    Characters []QueryCharacter `json:"characters"`
+} 
+
+@server (
+    prefix: /api
+    group:  stories
+    middleware: AuthMiddleware
+)
+service echoappservice {
+    @handler GenerateOutline
+    post /stories/outline/generate (GenerateOutlineReq) returns (GenerateOutlineResp)
+    
+    @handler GenerateChapterOutline
+    post /stories/chapter_outline/generate (GenerateChapterOutlineReq) returns (GenerateChapterOutlineResp)
+    
+    @handler GenerateStory
+    post /stories/generate (GenerateStoryReq) returns (GenerateStoryResp)
+    
+    @handler LikeAiContent
+    post /stories/ai_content/:ai_content_id/like (LikeAiContentReq) returns (LikeAiContentResp)
+    
+    @handler ReportReadingProgress
+    post /stories/:works_id/reading_progress (ReportReadingProgressReq) returns (ReportReadingProgressResp)
+
+    @handler QueryCharacters
+    get /stories/:works_id/characters returns (QueryCharactersResp)
+} 

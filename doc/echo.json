@@ -1,0 +1,1207 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "",
+    "version": ""
+  },
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/heartbeat": {
+      "get": {
+        "operationId": "Heartbeat",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/HeartbeatResp"
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/stories/ai_content/{ai_content_id}/like": {
+      "post": {
+        "operationId": "LikeAiContent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/LikeAiContentResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ai_content_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " AI内容点赞请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/LikeAiContentReq"
+            }
+          }
+        ],
+        "tags": [
+          "stories"
+        ]
+      }
+    },
+    "/api/stories/chapter_outline/generate": {
+      "post": {
+        "operationId": "GenerateChapterOutline",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GenerateChapterOutlineResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " 生成章纲请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GenerateChapterOutlineReq"
+            }
+          }
+        ],
+        "tags": [
+          "stories"
+        ]
+      }
+    },
+    "/api/stories/generate": {
+      "post": {
+        "operationId": "GenerateStory",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GenerateStoryResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GenerateStoryReq"
+            }
+          }
+        ],
+        "tags": [
+          "stories"
+        ]
+      }
+    },
+    "/api/stories/outline/generate": {
+      "post": {
+        "operationId": "GenerateOutline",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GenerateOutlineResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " 小说相关接口定义, 生成大纲请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/GenerateOutlineReq"
+            }
+          }
+        ],
+        "tags": [
+          "stories"
+        ]
+      }
+    },
+    "/api/stories/{works_id}/reading_progress": {
+      "post": {
+        "operationId": "ReportReadingProgress",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ReportReadingProgressResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "works_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 上报阅读进度请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ReportReadingProgressReq"
+            }
+          }
+        ],
+        "tags": [
+          "stories"
+        ]
+      }
+    },
+    "/api/works": {
+      "post": {
+        "operationId": "CreateWork",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CreateWorkResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " 作品相关接口定义, 创建作品请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateWorkReq"
+            }
+          }
+        ],
+        "tags": [
+          "works"
+        ]
+      }
+    },
+    "/api/works/favorites/{type}": {
+      "get": {
+        "operationId": "GetFavoriteWorks",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetFavoriteWorksResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "need_total",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": "20"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "favorites"
+        ],
+        "consumes": [
+          "multipart/form-data"
+        ]
+      }
+    },
+    "/api/works/me/{type}": {
+      "get": {
+        "operationId": "GetMyWorks",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetMyWorksResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "draft",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "need_total",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": "20"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "works"
+        ],
+        "consumes": [
+          "multipart/form-data"
+        ]
+      }
+    },
+    "/api/works/{work_id}": {
+      "get": {
+        "operationId": "GetWork",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetWorkResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "work_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "need_favorited",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "need_author",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "need_detail2",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "need_detail3",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          },
+          {
+            "name": "need_extra",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "format": "boolean",
+            "default": "false"
+          }
+        ],
+        "tags": [
+          "works"
+        ],
+        "consumes": [
+          "multipart/form-data"
+        ]
+      },
+      "delete": {
+        "operationId": "DeleteWork",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CommonResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "work_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "works"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateWork",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CommonResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "work_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 修改作品请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateWorkReq"
+            }
+          }
+        ],
+        "tags": [
+          "works"
+        ]
+      }
+    },
+    "/api/works/{work_id}/favorite": {
+      "delete": {
+        "operationId": "UnfavoriteWork",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/UnfavoriteWorkResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "work_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 取消收藏作品请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UnfavoriteWorkReq"
+            }
+          }
+        ],
+        "tags": [
+          "favorites"
+        ]
+      },
+      "post": {
+        "operationId": "FavoriteWork",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/FavoriteWorkResp"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "work_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "description": " 收藏相关接口定义, 收藏作品请求",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/FavoriteWorkReq"
+            }
+          }
+        ],
+        "tags": [
+          "favorites"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "AuthorInfo": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "name": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string"
+        }
+      },
+      "title": "AuthorInfo",
+      "required": [
+        "user_id",
+        "name",
+        "avatar"
+      ]
+    },
+    "CommonResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "title": "CommonResp",
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "CreateWorkReq": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "additional": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "detail2": {
+          "type": "string"
+        },
+        "detail3": {
+          "type": "string"
+        },
+        "extra": {
+          "type": "string"
+        }
+      },
+      "title": "CreateWorkReq",
+      "required": [
+        "name",
+        "avatar",
+        "additional",
+        "detail",
+        "detail2",
+        "detail3",
+        "extra"
+      ]
+    },
+    "CreateWorkResp": {
+      "type": "object",
+      "properties": {
+        "work_id": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "CreateWorkResp",
+      "required": [
+        "work_id"
+      ]
+    },
+    "FavoriteWorkInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "name": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "favorites": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "visitors": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "favorited_at": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "FavoriteWorkInfo",
+      "required": [
+        "id",
+        "name",
+        "avatar",
+        "favorites",
+        "visitors",
+        "favorited_at"
+      ]
+    },
+    "FavoriteWorkReq": {
+      "type": "object",
+      "title": "FavoriteWorkReq"
+    },
+    "FavoriteWorkResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "title": "FavoriteWorkResp",
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "GenerateChapterOutlineReq": {
+      "type": "object",
+      "properties": {
+        "outline": {
+          "type": "string"
+        },
+        "stream": {
+          "type": "boolean",
+          "format": "boolean"
+        }
+      },
+      "title": "GenerateChapterOutlineReq",
+      "required": [
+        "outline",
+        "stream"
+      ]
+    },
+    "GenerateChapterOutlineResp": {
+      "type": "object",
+      "properties": {
+        "chapter_outline": {
+          "type": "string"
+        },
+        "ai_content_id": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "GenerateChapterOutlineResp",
+      "required": [
+        "chapter_outline",
+        "ai_content_id"
+      ]
+    },
+    "GenerateOutlineReq": {
+      "type": "object",
+      "properties": {
+        "perspective": {
+          "type": "string",
+          "description": " 'first'/'third' 第一人称/第三人称"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "custom_demand": {
+          "type": "string"
+        },
+        "stream": {
+          "type": "boolean",
+          "format": "boolean"
+        }
+      },
+      "title": "GenerateOutlineReq",
+      "required": [
+        "perspective",
+        "tags",
+        "custom_demand",
+        "stream"
+      ]
+    },
+    "GenerateOutlineResp": {
+      "type": "object",
+      "properties": {
+        "outline": {
+          "type": "string"
+        },
+        "ai_content_id": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "GenerateOutlineResp",
+      "required": [
+        "outline",
+        "ai_content_id"
+      ]
+    },
+    "GenerateStoryReq": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "$ref": "#/definitions/GenerateStoryReqInput"
+        }
+      },
+      "title": "GenerateStoryReq",
+      "required": [
+        "input"
+      ]
+    },
+    "GenerateStoryReqInput": {
+      "type": "object",
+      "properties": {
+        "work_id": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "GenerateStoryReqInput",
+      "required": [
+        "work_id"
+      ]
+    },
+    "GenerateStoryResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "title": "GenerateStoryResp",
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "GetFavoriteWorksReq": {
+      "type": "object",
+      "properties": {
+        "need_total": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        },
+        "count": {
+          "type": "integer",
+          "format": "int32",
+          "default": "20"
+        },
+        "from": {
+          "type": "string"
+        }
+      },
+      "title": "GetFavoriteWorksReq"
+    },
+    "GetFavoriteWorksResp": {
+      "type": "object",
+      "properties": {
+        "works": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FavoriteWorkInfo"
+          }
+        },
+        "next": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "GetFavoriteWorksResp",
+      "required": [
+        "works"
+      ]
+    },
+    "GetMyWorksReq": {
+      "type": "object",
+      "properties": {
+        "draft": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        },
+        "need_total": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        },
+        "count": {
+          "type": "integer",
+          "format": "int32",
+          "default": "20"
+        },
+        "from": {
+          "type": "string"
+        }
+      },
+      "title": "GetMyWorksReq"
+    },
+    "GetMyWorksResp": {
+      "type": "object",
+      "properties": {
+        "works": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WorkBasicInfo"
+          }
+        },
+        "total": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "next": {
+          "type": "string"
+        }
+      },
+      "title": "GetMyWorksResp",
+      "required": [
+        "works"
+      ]
+    },
+    "GetWorkReq": {
+      "type": "object",
+      "properties": {
+        "need_favorited": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        },
+        "need_author": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        },
+        "need_detail2": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        },
+        "need_detail3": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        },
+        "need_extra": {
+          "type": "boolean",
+          "format": "boolean",
+          "default": "false"
+        }
+      },
+      "title": "GetWorkReq"
+    },
+    "GetWorkResp": {
+      "type": "object",
+      "properties": {
+        "work": {
+          "$ref": "#/definitions/WorkInfo"
+        },
+        "author": {
+          "$ref": "#/definitions/AuthorInfo"
+        },
+        "is_favorited": {
+          "type": "boolean",
+          "format": "boolean"
+        },
+        "story": {
+          "$ref": "#/definitions/StoryInfo"
+        }
+      },
+      "title": "GetWorkResp",
+      "required": [
+        "work"
+      ]
+    },
+    "HeartbeatReq": {
+      "type": "object",
+      "title": "HeartbeatReq"
+    },
+    "HeartbeatResp": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "HeartbeatResp",
+      "required": [
+        "status",
+        "message",
+        "timestamp"
+      ]
+    },
+    "LikeAiContentReq": {
+      "type": "object",
+      "properties": {
+        "like_status": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 0: 无; 1: 点赞; -1: 点踩"
+        }
+      },
+      "title": "LikeAiContentReq",
+      "required": [
+        "like_status"
+      ]
+    },
+    "LikeAiContentResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "title": "LikeAiContentResp",
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "ReadingProgress": {
+      "type": "object",
+      "properties": {
+        "chapter": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "ReadingProgress",
+      "required": [
+        "chapter",
+        "offset"
+      ]
+    },
+    "ReportReadingProgressReq": {
+      "type": "object",
+      "properties": {
+        "chapter": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "ReportReadingProgressReq",
+      "required": [
+        "chapter",
+        "offset"
+      ]
+    },
+    "ReportReadingProgressResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "title": "ReportReadingProgressResp",
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "StoryInfo": {
+      "type": "object",
+      "properties": {
+        "reading_progress": {
+          "$ref": "#/definitions/ReadingProgress"
+        }
+      },
+      "title": "StoryInfo",
+      "required": [
+        "reading_progress"
+      ]
+    },
+    "UnfavoriteWorkReq": {
+      "type": "object",
+      "title": "UnfavoriteWorkReq"
+    },
+    "UnfavoriteWorkResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "title": "UnfavoriteWorkResp",
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "UpdateWorkReq": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "additional": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "detail2": {
+          "type": "string"
+        },
+        "detail3": {
+          "type": "string"
+        }
+      },
+      "title": "UpdateWorkReq",
+      "required": [
+        "name",
+        "avatar",
+        "additional",
+        "detail",
+        "detail2",
+        "detail3"
+      ]
+    },
+    "WorkBasicInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "name": {
+          "type": "string"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "favorites": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "visitors": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "created_at": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "updated_at": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "title": "WorkBasicInfo",
+      "required": [
+        "id",
+        "name",
+        "avatar",
+        "favorites",
+        "visitors",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "WorkInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "status": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "favorites": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "visitors": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "additional": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "detail2": {
+          "type": "string"
+        },
+        "detail3": {
+          "type": "string"
+        },
+        "extra": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "updated_at": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "deleted_at": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "is_deleted": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "WorkInfo",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "status",
+        "avatar",
+        "favorites",
+        "visitors",
+        "additional",
+        "detail",
+        "created_at",
+        "updated_at",
+        "deleted_at",
+        "is_deleted"
+      ]
+    }
+  },
+  "securityDefinitions": {
+    "apiKey": {
+      "type": "apiKey",
+      "description": "Enter JWT Bearer token **_only_**",
+      "name": "Authorization",
+      "in": "header"
+    }
+  }
+}

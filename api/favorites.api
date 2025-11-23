@@ -1,0 +1,68 @@
+// 收藏相关接口定义
+
+// 收藏作品请求
+type FavoriteWorkReq {
+    WorkID string `path:"work_id"`
+}
+
+// 收藏作品响应
+type FavoriteWorkResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+// 取消收藏作品请求
+type UnfavoriteWorkReq {
+}
+
+// 取消收藏作品响应
+type UnfavoriteWorkResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+// 查询收藏作品列表请求
+type GetFavoriteWorksReq {
+    NeedTotal bool   `form:"need_total,optional,default=false"`
+    Count     int    `form:"count,optional,default=20"`
+    From      string `form:"from,optional"`
+    Type      string `path:"type"`
+}
+
+// 收藏作品信息
+type FavoriteWorkInfo {
+    Id          int64  `json:"id"`
+    Name        string `json:"name"`
+    Avatar      string `json:"avatar"`
+    Favorites   int64  `json:"favorites"`
+    Visitors    int64  `json:"visitors"`
+    FavoritedAt int64  `json:"favorited_at"`
+	Additional  map[string]interface{} `json:"additional"`
+	CreatedAt   int64                  `json:"created_at"`
+	UpdatedAt   int64                  `json:"updated_at"`
+	Description string                 `json:"description"`
+	Type        string                 `json:"type"`
+}
+
+// 查询收藏作品列表响应
+type GetFavoriteWorksResp {
+    Works []FavoriteWorkInfo `json:"works"`
+    Next  *string            `json:"next,omitempty"`
+    Total *int               `json:"total,omitempty"`
+}
+
+@server (
+    prefix: /api
+    group:  favorites
+    middleware: AuthMiddleware
+)
+service echoappservice {
+    @handler FavoriteWork
+    post /works/:work_id/favorite (FavoriteWorkReq) returns (FavoriteWorkResp)
+    
+    @handler UnfavoriteWork
+    delete /works/:work_id/favorite (UnfavoriteWorkReq) returns (UnfavoriteWorkResp)
+    
+    @handler GetFavoriteWorks
+    get /works/favorites/:type (GetFavoriteWorksReq) returns (GetFavoriteWorksResp)
+} 

@@ -1,0 +1,161 @@
+// 人设相关接口定义
+
+// 创建人设请求
+type CreatePersonaReq {
+    Name string `json:"name"` // 名称
+    Desc string `json:"desc"` // 介绍
+    Img  string `json:"img"`  // 头像
+    Sex  string `json:"sex"`  // 男 male 女 female 其他 other
+}
+
+// 创建人设响应
+type CreatePersonaResp {
+    Id int64 `json:"id"`
+    Name string `json:"name"` // 名称
+    Desc string `json:"desc"` // 介绍
+    Img  string `json:"img"`  // 头像
+    Sex  string `json:"sex"`  // 男 male 女 female 其他 other
+    CreatedAt int64  `json:"created_at"`
+    UpdatedAt int64  `json:"updated_at"`
+}
+
+// 修改人设请求
+type UpdatePersonaReq {
+    Name string `json:"name,optional"` // 名称
+    Desc string `json:"desc,optional"` // 介绍
+    Img  string `json:"img,optional"`  // 头像
+    Sex  string `json:"sex,optional"`  // 男 male 女 female 其他 other
+}
+
+// 修改人设响应
+type UpdatePersonaResp {
+    Id int64 `json:"id"`
+    Name string `json:"name"` // 名称
+    Desc string `json:"desc"` // 介绍
+    Img  string `json:"img"`  // 头像
+    Sex  string `json:"sex"`  // 男 male 女 female 其他 other
+    CreatedAt int64  `json:"created_at"`
+    UpdatedAt int64  `json:"updated_at"`
+}
+
+// 设置当前人设请求
+type SetCurrentPersonaReq {
+    PersonaId string `path:"persona_id"`
+}
+
+// 设置当前人设响应
+type SetCurrentPersonaResp {
+}
+
+// 查询人设列表请求
+type GetPersonasReq {
+}
+
+// 人设信息
+type PersonaInfo {
+    Id        int64  `json:"id"`         // ID
+    Name      string `json:"name"`       // 名称
+    Desc      string `json:"desc"`       // 介绍
+    Img       string `json:"img"`        // 图片
+    Sex       string `json:"sex"`        // 男 male 女 female 其他 other
+    // IsCurrent bool   `json:"is_current"` // 是否当前使用
+    CreatedAt int64  `json:"created_at"`
+    UpdatedAt int64  `json:"updated_at"`
+}
+
+// 查询人设列表响应
+type GetPersonasResp {
+    List []PersonaInfo `json:"list"`
+    CurrentId int64  `json:"current_id"`
+}
+
+// 查询作品人设请求
+type GetWorkPersonasReq {
+    WorkId string `path:"work_id"`
+}
+
+// 作品人设信息
+type WorkPersonaInfo {
+    Name      string `json:"name"`      // 名称
+    Desc      string `json:"desc"`      // 介绍
+    Img       string `json:"img"`       // 图片
+    Sex       string `json:"sex"`       // 男 male 女 female 其他 other
+    Relation  string `json:"relation"`  // 关系
+    Answers   string `json:"answers"`   // 答案
+    CreatedAt int64  `json:"created_at"`
+    UpdatedAt int64  `json:"updated_at"`
+}
+
+// 查询作品人设响应
+type GetWorkPersonasResp {
+    List []WorkPersonaInfo `json:"list"`
+}
+
+// 创建人设请求
+type GetCurrentPersonaReq {
+
+}
+
+// 创建人设响应
+type GetCurrentPersonaResp {
+    Id int64 `json:"id"`
+    Name string `json:"name"` // 名称
+    Desc string `json:"desc"` // 介绍
+    Img  string `json:"img"`  // 头像
+    Sex  string `json:"sex"`  // 男 male 女 female 其他 other
+    CreatedAt int64  `json:"created_at"`
+    UpdatedAt int64  `json:"updated_at"`
+}
+
+// 设置作品当前用户人设请求
+type SetWorkPersonaReq {
+    WorkId    string `path:"work_id"`
+    PersonaId string `path:"persona_id"`
+}
+
+// 设置作品当前用户人设响应
+type SetWorkPersonaResp {
+    Conversation ConversationInfo `json:"conversation"`
+    ReputationLevel int `json:"reputation_level"` // 会话关联的用户好感度等级
+	ReputationValue int `json:"reputation_value"` // 会话关联的用户好感度等级值
+	CurrentBondRelation string `json:"current_bond_relation"` // 当前会话关联的关系
+}
+
+type GetPersonasUsedReq {
+    WorkId    string `path:"work_id"`
+}
+
+type GetPersonasUsedResp {
+    List []int `json:"ids"`
+}
+
+@server (
+    prefix:     /api
+    group:      personas
+    middleware: AuthMiddleware
+)
+service echoappservice {
+    @handler CreatePersona
+    post /personas (CreatePersonaReq) returns (CreatePersonaResp)
+    
+    @handler UpdatePersona
+    patch /personas/:persona_id (UpdatePersonaReq) returns (UpdatePersonaResp)
+    
+    @handler SetCurrentPersona
+    post /personas/current/:persona_id (SetCurrentPersonaReq) returns (SetCurrentPersonaResp)
+    
+    @handler GetPersonas
+    get /personas (GetPersonasReq) returns (GetPersonasResp)
+    
+    @handler GetCurrentPersona
+    get /personas/current (GetCurrentPersonaReq) returns (GetCurrentPersonaResp)
+    
+    @handler GetWorkPersonas
+    get /works/:work_id/personas (GetWorkPersonasReq) returns (GetWorkPersonasResp)
+    
+    @handler SetWorkPersona
+    post /works/:work_id/persona/:persona_id (SetWorkPersonaReq) returns (SetWorkPersonaResp)
+
+    @handler GetPersonasUsed
+    get /works/:work_id/personas/used (GetPersonasUsedReq) returns (GetPersonasUsedResp)
+}

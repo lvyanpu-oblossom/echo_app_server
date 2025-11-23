@@ -1,0 +1,234 @@
+// 作品相关接口定义
+
+// 创建作品请求
+type CreateWorkReq {
+    Name       string `json:"name"`
+    Avatar     string `json:"avatar"`
+    Additional string `json:"additional"`
+    Detail     string `json:"detail"`
+    Detail2    string `json:"detail2"`
+    Detail3    string `json:"detail3"`
+    Extra      string `json:"extra"`
+}
+
+// 创建作品响应
+type CreateWorkResp {
+    WorkId int64 `json:"work_id"`
+}
+
+// 修改作品请求
+type UpdateWorkReq {
+    Name       string `json:"name"`
+    Avatar     string `json:"avatar"`
+    Additional string `json:"additional"`
+    Detail     string `json:"detail"`
+    Detail2    string `json:"detail2"`
+    Detail3    string `json:"detail3"`
+}
+
+// 通用响应
+type CommonResp {
+    Code    int    `json:"code"`
+    Message string `json:"message"`
+}
+
+// 查询作品详情请求
+type GetWorkReq {
+    WorkID string `path:"work_id"`
+    NeedFavorited bool `form:"need_favorited,optional,default=false"`
+    NeedAuthor    bool `form:"need_author,optional,default=false"`
+    NeedDetail2   bool `form:"need_detail2,optional,default=false"`
+    NeedDetail3   bool `form:"need_detail3,optional,default=false"`
+    NeedExtra     bool `form:"need_extra,optional,default=false"`
+}
+
+// 作品信息
+type WorkInfo {
+    Id          int64  `json:"id"`
+    AuthorId string  `json:"author_id"`
+    Name        string `json:"name"`
+    Type        string    `json:"type"`
+    Status      int    `json:"status"`
+    Avatar      string `json:"avatar"`
+    Favorites   int64  `json:"favorites"`
+    Visitors    int64  `json:"visitors"`
+    Additional  map[string]interface{} `json:"additional,omitempty"`
+    Detail      map[string]interface{} `json:"detail,omitempty"`
+    Detail2     map[string]interface{} `json:"detail2,omitempty"`
+    Detail3     map[string]interface{} `json:"detail3,omitempty"`
+    Extra       map[string]interface{} `json:"extra,omitempty"`
+    CreatedAt   int64  `json:"created_at"`
+    UpdatedAt   int64  `json:"updated_at"`
+    DeletedAt   int64  `json:"deleted_at"`
+    IsDeleted   int    `json:"is_deleted"`
+	Description string                 `json:"description"`
+}
+
+// 作者信息
+type AuthorInfo {
+    AuthorId string  `json:"author_id"`
+    Name   string `json:"name"`
+    Avatar string `json:"avatar"`
+}
+
+// 阅读进度
+type ReadingProgress {
+    Chapter int `json:"chapter"`
+    Offset  int `json:"offset"`
+}
+
+// 故事信息
+type StoryInfo {
+    ReadingProgress ReadingProgress `json:"reading_progress"`
+}
+
+// 查询作品详情响应
+type GetWorkResp {
+    Work        WorkInfo    `json:"work"`
+    Author      *AuthorInfo `json:"author,omitempty"`
+    IsFavorited *bool       `json:"is_favorited,omitempty"`
+    Story       *StoryInfo  `json:"story,omitempty"`
+    Character   interface{} `json:"character"`
+}
+
+// 查询本人作品列表请求
+type GetMyWorksReq {
+    Draft     bool   `form:"draft,optional,default=false"`
+    NeedTotal bool   `form:"need_total,optional,default=false"`
+    Count     int    `form:"count,optional,default=20"`
+    From      string `form:"from,optional"`
+}
+
+// 查询本人作品列表响应
+type GetMyWorksResp {
+    Works []WorkBasicInfo `json:"works"`
+    Total *int            `json:"total,omitempty"`
+    Next  *string         `json:"next,omitempty"`
+}
+
+// 搜索作品请求
+type SearchWorksReq {
+    Keyword   string `form:"keyword,optional"`
+    NeedTotal bool   `form:"need_total,optional,default=false"`
+    Count     int    `form:"count,optional,default=20"`
+    From      string `form:"from,optional"`
+}
+
+// 搜索作品响应
+type SearchWorksResp {
+    Works []WorkBasicInfo `json:"works"`
+    Next  *string         `json:"next,omitempty"`
+    Total *int            `json:"total,omitempty"`
+}
+
+// 推荐作品请求
+type RecommendWorksReq {
+    Count int `form:"count,optional,default=10"`
+    Type string `path:"type"`
+    Page int `form:"page,optional,default=1"`
+}
+
+type RecommendPersonaInfo {
+    Persona *ConversationPersona `json:"persona"`
+    BuiltinPersonas *[]ConversationPersona `json:"builtin_personas"` // 会话关联的内建角色列表
+    ReputationLevel int `json:"reputation_level"` // 会话关联的用户好感度等级
+	ReputationValue int `json:"reputation_value"` // 会话关联的用户好感度等级值
+	AllBondRelations []string `json:"all_bond_relations"`
+	CurrentBondRelation string `json:"current_bond_relation"` // 当前会话关联的关系
+    LastPersona *ConversationPersona `json:"last_persona"` // 会话关联的上一个角色
+    GreetingContent string `json:"greeting_content"` // 通用开场白
+    GreetingAudios []string `json:"greeting_audios"` // 通用开场白每段正文的音频url列表
+    GreetingReplies []string `json:"greeting_replies"` // 通用开场白每段正文的回复列表
+}
+
+type WorkBasicInfoAndMsg {
+    WorkBasicInfoDetail
+    Messages []MessageInfo `json:"messages,omitempty"`
+    PersonaInfo RecommendPersonaInfo `json:"persona_info"`
+    Next     *string       `json:"next,omitempty"`
+	Unread int64 `json:"unread"` // 返回当前聊天的未读消息数
+    Rounds int `json:"rounds"` // 聊天总轮次，包括删除掉的消息，只统计assistant的数量
+}
+
+// 推荐作品响应
+type RecommendWorksResp {
+    Works []WorkBasicInfoAndMsg `json:"works"`
+}
+
+// 设置声望等级请求
+type SetReputationLevelReq {
+    WorkId int64 `path:"work_id"`
+    Level  int    `json:"level"`
+}
+
+// 设置声望等级响应
+type SetReputationLevelResp {
+}
+
+// 设置声望值请求
+type SetReputationValueReq {
+    WorkId int64 `path:"work_id"`
+    Value  int    `json:"value"`
+}
+
+// 设置声望值响应
+type SetReputationValueResp {
+}
+
+// 设置关系状态请求
+type SetRelationReq {
+    WorkId   int64 `path:"work_id"`
+    Relation string `json:"relation"`
+}
+
+// 设置关系状态响应
+type SetRelationResp {
+}
+
+// 推荐作品曝光
+type RecommendExposureReq {
+    WorkId int64 `path:"work_id"`
+}
+type RecommendExposureResp {
+    
+}
+
+@server (
+    prefix: /api
+    group:  works
+    middleware: AuthMiddleware
+)
+service echoappservice {
+    @handler CreateWork
+    post /works (CreateWorkReq) returns (CreateWorkResp)
+    
+    @handler UpdateWork
+    patch /works/:work_id (UpdateWorkReq) returns (CommonResp)
+    
+    @handler DeleteWork
+    delete /works/:work_id returns (CommonResp)
+    
+    @handler GetWork
+    get /works/:work_id (GetWorkReq) returns (GetWorkResp)
+    
+    @handler GetMyWorks
+    get /works/me/:type (GetMyWorksReq) returns (GetMyWorksResp)
+    
+    @handler SearchWorks
+    get /works/search/:type (SearchWorksReq) returns (SearchWorksResp)
+    
+    @handler RecommendWorks
+    get /works/recommend/:type (RecommendWorksReq) returns (RecommendWorksResp)
+    
+    @handler SetReputationLevel
+    post /works/:work_id/reputation_level (SetReputationLevelReq) returns (SetReputationLevelResp)
+    
+    @handler SetReputationValue
+    post /works/:work_id/reputation_value (SetReputationValueReq) returns (SetReputationValueResp)
+    
+    @handler SetRelation
+    post /works/:work_id/relation (SetRelationReq) returns (SetRelationResp)
+
+    @handler RecommendExposure
+    post /works/recommend/exposure/:work_id (RecommendExposureReq) returns (RecommendExposureResp)
+} 

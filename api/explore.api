@@ -1,0 +1,192 @@
+// 发现-活动相关接口定义
+
+// 活动信息
+type Activity {
+    Id          int64  `json:"id"`
+    Name        string `json:"name"`
+    Icon        string `json:"icon"`
+    Description string `json:"description"`
+    Status      string    `json:"status"`
+    Sort        int    `json:"sort"`
+    FromTime    string `json:"from_time"`
+    ToTime      string `json:"to_time"`
+    Works []Work `json:"works"`
+}
+
+type SimpleActivity {
+    Id          int64  `json:"id"`
+    Name        string `json:"name"`
+    Icon        string `json:"icon"`
+    Description string `json:"description"`
+    Status      string    `json:"status"`
+    Sort        int    `json:"sort"`
+    FromTime    string `json:"from_time"`
+    ToTime      string `json:"to_time"`
+}
+
+// 获取活动列表请求
+type GetActivitiesReq {
+    PageNo   int `form:"page_no,default=1"`
+    PageSize int `form:"page_size,default=20"`
+    Type string `path:"type"`
+    FromTime string `form:"from_time, optional"`
+    ToTime string `form:"to_time, optional"`
+    IdOrName string `form:"id_or_name, optional"`
+    SubWorkCount int `form:"sub_work_count,default=0"`
+}
+
+// 获取活动列表响应
+type GetActivitiesResp {
+    Total      int64      `json:"total"`
+    Activities []Activity `json:"activities"`
+}
+
+// 获取活动作品列表请求
+type GetActivityWorksReq {
+    PageNo   int `form:"page_no"`
+    PageSize int `form:"page_size,default=20"`
+    ActivityID string `path:"activity_id"`
+    Type string `form:"type"` // include表示包含活动下的作品，exclude表示不包含活动下的作品
+    WorkType string `form:"work_type,optional"`
+}
+
+// 获取活动作品列表响应
+type GetActivityWorksResp {
+    Total int64  `json:"total"`
+    Activity SimpleActivity `json:"activity,omitzero"`
+    Works []Work `json:"works"`
+}
+
+// 作品信息
+type Work {
+    Id          int64  `json:"id"`
+    Name        string `json:"name"`
+    Type        string `json:"type"`
+    Status      int    `json:"status"`
+    Avatar      string `json:"avatar"`
+    Favorites   int64  `json:"favorites"`
+    Visitors    int64  `json:"visitors"`
+    Description string `json:"description"`
+    Additional  map[string]interface{} `json:"additional,omitempty"`
+}
+
+// 创建活动请求
+type CreateActivityReq {
+    Name        string `json:"name"`
+    Description string `json:"description"`
+    Status      string    `json:"status"`
+    Sort        int    `json:"sort"`
+    FromTime    string `json:"from_time"`
+    ToTime      string `json:"to_time"`
+    Icon        string `json:"icon,optional"`
+}
+
+// 创建活动响应
+type CreateActivityResp {
+    Id int64 `json:"id"`
+}
+
+// 修改活动请求
+type UpdateActivityReq {
+    Name        string `json:"name,optional"`
+    Description string `json:"description,optional"`
+    Status      string    `json:"status,optional"`
+    Sort        int    `json:"sort,optional"`
+    FromTime    string `json:"from_time,optional"`
+    ToTime      string `json:"to_time,optional"`
+    Icon        string `json:"icon,optional"`
+    ActivityID string `path:"activity_id"`
+}
+
+// 添加活动作品请求
+type AddActivityWorksReq {
+    Works []int64 `json:"works"`
+    ActivityID string  `path:"activity_id"`
+}
+
+// 移除活动作品请求
+type RemoveActivityWorksReq {
+    Works []int64 `json:"works"`
+    ActivityID string `path:"activity_id"`
+}
+
+// 发现-横幅相关接口定义
+
+// 横幅信息
+type Banner {
+    Id        int64  `json:"id"`
+    Name      string `json:"name"`
+    Type      int `json:"type"`
+    CoverUrl  string `json:"cover_url"`
+    LinkUrl   string `json:"link_url"`
+    ActivityID int64 `json:"activity_id,omitempty"`
+    Status    string    `json:"status"`
+    Sort      int    `json:"sort"`
+    FromTime  string `json:"from_time"`
+    ToTime    string `json:"to_time"`
+}
+
+// 获取横幅列表请求
+type GetBannersReq {
+    PageNo   int `form:"page_no"`
+    PageSize int `form:"page_size"`
+    Type string `path:"type"`
+    FromTime string `form:"from_time, optional"`
+    ToTime string `form:"to_time, optional"`
+    IdOrName string `form:"id_or_name, optional"`
+}
+
+// 获取横幅列表响应
+type GetBannersResp {
+    Total   int64    `json:"total"`
+    Banners []Banner `json:"banners"`
+}
+
+// 创建横幅请求
+type CreateBannerReq {
+    Name     string `json:"name"`
+    Type     int `json:"type"`
+    LinkUrl  string `json:"link_url,optional"`
+    ActivityID int64 `json:"activity_id,optional"`
+    Status   string    `json:"status"`
+    Sort     int    `json:"sort,optional"`
+    FromTime string `json:"from_time"`
+    ToTime   string `json:"to_time"`
+    Cover    string `json:"cover,optional"`
+}
+
+// 创建横幅响应
+type CreateBannerResp {
+    Id int64 `json:"id"`
+}
+
+// 修改横幅请求
+type UpdateBannerReq {
+    Name     string `json:"name,optional"`
+    Type     int `json:"type,optional"`
+    LinkUrl  string `json:"link_url,optional"`
+    ActivityID int64 `json:"activity_id,optional"`
+    Status   string    `json:"status,optional"`
+    Sort     int    `json:"sort,optional"`
+    FromTime string `json:"from_time,optional"`
+    ToTime   string `json:"to_time,optional"`
+    Cover    string `json:"cover,optional"`
+    ID string `path:"id"`
+}
+
+@server (
+    prefix: /api
+    group:  explore
+)
+service echoappservice {
+    // 活动相关接口
+    @handler GetActivities
+    get /explore/activities/:type (GetActivitiesReq) returns (GetActivitiesResp)
+    
+    @handler GetActivityWorks
+    get /explore/activities/:activity_id/works (GetActivityWorksReq) returns (GetActivityWorksResp)
+    
+    // 横幅相关接口
+    @handler GetBanners
+    get /explore/banners/:type (GetBannersReq) returns (GetBannersResp)
+} 

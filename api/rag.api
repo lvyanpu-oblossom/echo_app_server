@@ -1,0 +1,39 @@
+// RAG相关接口定义
+
+// 用户内容信息
+type UserContentInfo {
+	UserID  string   `json:"userid"`
+	Content []string `json:"content"`
+}
+
+type RagQueryReq {
+    Count int `form:"count,optional"`
+}
+
+// RAG查询响应
+type RagQueryResp {
+	TaskID string            `json:"taskid"`
+	Data   []UserContentInfo `json:"data"`
+}
+
+// RAG结果处理请求
+type RagResultReq {
+	TaskID  string `json:"taskid"`
+	Message string `json:"message"` // "success" | "failure"
+}
+
+// RAG结果处理响应
+type RagResultResp {
+}
+
+@server (
+	prefix: /api
+	group:  rag
+)
+service echoappservice {
+	@handler RagQuery
+	get /conversations/rag/query (RagQueryReq) returns (RagQueryResp)
+	
+	@handler RagResult
+	post /conversations/rag/result (RagResultReq) returns (RagResultResp)
+}

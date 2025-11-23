@@ -1,0 +1,238 @@
+Name: echoappservice
+Host: 0.0.0.0
+Port: 8888
+# 超时时间,单位毫秒
+Timeout: 30000
+
+AppID: zhizhi
+APIKey: "806bb56453286183452c8ac2"
+
+Timezone: UTC
+
+MySQLConf:
+  Host: ???
+  Port: 6006
+  Database: ???
+  User: ???
+  Password: ???
+  SSLMode: disable
+  MaxOpenConns: 10
+  MaxIdleConns: 5
+  ConnMaxLifetime: 36000
+
+AuthConf:
+  AccessSecret: "3b4a793b52ef6008ecf050eaa91efcbf"
+  ExpireHours: 72 # token 有效期
+  TokenType: "Bearer"
+
+ModelConf:
+  ModelUrl: "http://123.57.68.115:7002"
+  PersonalPromptFile: "./etc/personal_prompt.json"
+    
+LLMApi:
+  # 国内模型
+  Domestic:
+    Key: "sk-xMZESaBlF4Gn1771D90b7bCeB56d49A995207a473b062dEd"
+    Url: "http://47.88.6.140:3000/v1/chat/completions"
+    LastMessageCount: 20
+    SystemRoleTemplateFile: "./etc/system_role_template.txt"
+    SystemRoleStandard: "./etc/system_role_standard.txt"
+    LongMemoryServiceUrl: "http://115.190.2.136:8000"
+    SystemRoleStandardCall: "./etc/system_role_standard_call.txt"
+  # 国外模型
+  OverSeas:
+    Key: "1233"
+    Url: "wwwwww"
+    LastMessageCount: 20
+    SystemRoleTemplateFile: "？？？"
+    SystemRoleStandard: "???"
+    LongMemoryServiceUrl: "???"
+    SystemRoleStandardCall: "./etc/system_role_standard_call.txt"
+  # 原生
+  Native:
+    Key: "fake"
+    Url: "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+    LastMessageCount: 20
+    SystemRoleTemplateFile: "./etc/system_role_template.txt"
+    SystemRoleStandard: "./etc/system_role_standard.txt"
+    SystemRoleStandardCall: "./etc/system_role_standard_call.txt"
+    LongMemoryServiceUrl: "http://115.190.2.136:8000"
+
+LongMemoryFieldGroups:
+  user_info:
+    cn_key: "【个人信息】\n"
+    name_or_nickname: "昵称"
+    gender: "性别"
+    age: "年龄"
+    marital_status: "婚姻状况"
+    residence: "居住情况"
+    employment: "工作情况"
+    body_dimensions: "身材维度（身高/体重/体型）"
+    family_background: "家庭情况"
+    education: "教育背景"
+  preference:
+    cn_key: "【用户偏好】\n"
+    extracted_information: "偏好信息"
+    entity: "偏好实体"
+    categories_of_interests: "偏好类别"
+  events_list:
+    cn_key: "【用户当前query分析】\n"
+    events_content: "事件"
+    inner_thought: "思想"
+
+AssistantModel:
+  - Name: inspiration
+    Model: "claude-3-5-haiku-20241022"
+    Region: "Domestic"
+    Default: false
+  - Name: lightning
+    Model: "gemini-1.5-pro"
+    Region: "Domestic"
+    Default: false
+  - Name: deepseek
+    Model: "Doubao-DeepSeek-R1"
+    Region: "Domestic"
+    Default: false
+  - Name: literary
+    Model: "doubao-lite-32k"
+    Region: "Domestic"
+    Default: false
+  - Name: literary
+    Model: "ep-20250806174820-ldhbs"
+    Region: "Native"
+    Default: true
+
+AppBaseMySQLConf:
+  Host: ??
+  Port: 3306
+  Database: ??
+  User: ??
+  Password: ??
+  SSLMode: disable
+  MaxOpenConns: 10
+  MaxIdleConns: 5
+  ConnMaxLifetime: 36000
+
+RecommendWorks:
+  story:
+    story: 20
+  character:
+    character: 20
+  u1:
+    character: 20
+  u2:
+    story: 5
+    character: 15
+
+# 企业微信群机器人配置
+WeChatBot:
+  enabled: true
+  timeout: 10 # 调机器人报警接口地址的超时时间 
+  default_hook: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=8121f8c9-a895-438f-8e0d-a1e3f2276c5a"
+  # 要发送的哪个群组，什么地址
+  webhooks:
+    error: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=8121f8c9-a895-438f-8e0d-a1e3f2276c5a"
+    alert: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=8121f8c9-a895-438f-8e0d-a1e3f2276c5a"
+    monitor: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=8121f8c9-a895-438f-8e0d-a1e3f2276c5a"
+    zhizhi: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=3d1ddd9f-d87a-4694-8e30-32c43971ead0
+  # 要@的用户 现行代码不可实现
+  mention_map:
+    system_error: "@all"
+    database_error: "@dba_team"
+    api_error: "@dev_team"
+    auth_error: "@security_team"
+  llm_timeout_seconds: 5 #调大模型超时时间
+
+# 邀请配置
+Invite:
+  invite_code_length: 6
+  email_config_file: "./etc/email_config.json"
+  # 奖励的类型和对应的奖励值
+  reward_config:
+    - type: "video_call_duration"
+      name: "视频通话时长"
+      id: 1
+      value: 10800
+
+# 追问接口配置
+FollowupConf:
+  Url: "https://zhizhi-ice-test-pmxbkzcbes.cn-shanghai.fcapp.run/zhizhi/followup_question_generate"
+  Timeout: 30 # 超时时间(秒)
+  # 推送限制配置
+  RecentMessageInterval: 30 # 距离用户最近一次发消息的时间间隔（秒）
+  MinIntervalMinutes: 10 # 距离上次推送最小间隔(分钟)
+  MaxDailyUserPush: 5    # 单用户每日推送上限
+  MaxDailyCharacterPush: 2 # 单角色每日推送上限
+  ChatRoundsToSend: 10   # 调用模型时发送的聊天轮次  
+  # 角色优先级配置
+  Priority:
+    # 短期（3天内）高频（消息记录>30）
+    ShortTermHighFreq:
+      DaysMin: 0
+      DaysMax: 3
+      MessageCountMin: 30
+      MessageCountMax: 9999999999
+      Priority: 1
+    # 短期（3天内）中频（3<=消息记录<=30）
+    ShortTermMidFreq:
+      DaysMin: 0
+      DaysMax: 3
+      MessageCountMin: 3
+      MessageCountMax: 30
+      Priority: 2
+    # 近期（3<=天<=15）高频（消息记录>30）
+    RecentHighFreq:
+      DaysMin: 3
+      DaysMax: 15
+      MessageCountMin: 30
+      MessageCountMax: 9999999999
+      Priority: 3
+    # 近期（3<=天<=15）中频（3<=消息记录<=30）
+    RecentMidFreq:
+      DaysMin: 3
+      DaysMax: 15
+      MessageCountMin: 3
+      MessageCountMax: 30
+      Priority: 4
+    # 远期（天>30）高频（消息记录>30）
+    LongTermHighFreq:
+      DaysMin: 30
+      DaysMax: 9999999999
+      MessageCountMin: 30
+      MessageCountMax: 9999999999
+      Priority: 5
+
+EventCard:
+  ModelUrl: "https://zhizhi-ice-test-pmxbkzcbes.cn-shanghai.fcapp.run/zhizhi/event_card_generate"
+  Timeout: 30 # 超时时间(秒)
+  APIKey: ""
+  LastEventCount: 10
+  IntervalRounds: 10 # 触发间隔：10轮
+  LastAssistantMessageCount: 10
+  Ratio: 5 # 每一次用户回复后，以多大概率触发一次事件, 0-100
+  MinRoundsToTrigger: 5 # 前5轮至少触发一次
+  MinWordsCount: 5 # 最小字数，用户输入字数连续3轮<5触发
+  MinWordsRounds: 3 # 连续轮次，用户输入字数连续3轮<5触发
+  TrggerRoundsAfterFollowup: 3 # 出现追问后，用户回复3轮内必定触发一次
+
+# 新人奖励
+NewUserReward:
+  Enabled: true 
+  RewardConfig:
+    - type: "video_call_duration"
+      name: "视频通话时长"
+      id: 1
+      value: 7200
+
+AppBaseService:
+  URL: https://appbase-zhizhi-service-furmlkurvv.cn-zhangjiakou.fcapp.run
+
+# 系统消息回调接口服务地址
+EchoAppService:
+  URL: https://zhizhi-app-zhizhi-service-affrmgecaz.cn-beijing.fcapp.run
+
+ # 模型端系统消息服务地址，用于模型端调用，这是测试地址，正式地址等正式发布了再修改
+ModelSystemMessageService:
+  URL: http://sd3s834f6n5j6uua0vsag.apigateway-cn-beijing.volceapi.com 
+
+

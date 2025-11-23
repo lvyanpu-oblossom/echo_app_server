@@ -1,0 +1,14 @@
+{
+    "email_ssl": true,
+    "email_port": 465,
+    "email_sender": "lingfenglian_panda@163.com",
+    "email_password": "DWfMuVrVbPzJtnbR",
+    "email_smtp_addr": "smtp.163.com",
+    "email_templates": [
+        {
+            "type": "video_call_duration",
+            "title": "【织之】%s 你的专属邀请码已送达",
+            "body": "<html><body><h2 style='margin-top:30px;text-align:center'>你的专属邀请码</h2><p style='text-align:center'>嗨，我们已经为你准备好邀请码啦！您的邀请码为<strong>%s</strong>，你获得了 1 小时的视频时长，随时可以和心仪的Ta视频交流。</p></body></html>"
+        }
+    ]
+}

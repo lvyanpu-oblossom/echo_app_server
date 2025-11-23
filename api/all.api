@@ -1,0 +1,26 @@
+import "heartbeat.api"
+import "works.api"
+import "favorites.api"
+import "stories.api"
+import "conversations.api"
+import "publish.api"
+import "rag.api"
+import "explore.api"
+import "explore_manage.api"
+import "invite.api"
+import "personas.api"
+
+// 作品基础信息
+type WorkBasicInfo {
+	Id          int64                  `json:"id"`
+	Name        string                 `json:"name"`
+	Avatar      string                 `json:"avatar"`
+	Additional  map[string]interface{} `json:"additional"`
+	Favorites   int64                  `json:"favorites"`
+	Visitors    int64                  `json:"visitors"`
+	CreatedAt   int64                  `json:"created_at"`
+	UpdatedAt   int64                  `json:"updated_at"`
+	Description string                 `json:"description"`
+	Type        string                 `json:"type"`
+}
+

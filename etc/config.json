@@ -1,0 +1,16 @@
+{
+    "chat_limit_rules": {
+        "default": [
+            {
+                "type": "minute",
+                "limit": 20,
+                "msg": "稍等哈，说好多，容我喝口水"
+            },
+            {
+                "type": "day",
+                "limit": 2000,
+                "msg": "好累啊，明天再说吧～"
+            }
+        ]
+    }
+}
